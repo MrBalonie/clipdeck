@@ -1,0 +1,68 @@
+{
+  "name": "clipdeck",
+  "version": "1.1.0",
+  "author": "MrBalonie",
+  "license": "MIT",
+  "homepage": "https://github.com/MrBalonie/clipdeck",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/MrBalonie/clipdeck.git"
+  },
+  "description": "Free, open-source, zero-login desktop clip browser, non-destructive quick-cut editor, and live multi-track audio mixer for gaming clips.",
+  "keywords": [
+    "clips",
+    "gaming",
+    "video-editor",
+    "obs",
+    "shadowplay",
+    "ffmpeg",
+    "electron",
+    "audio-mixer",
+    "discord",
+    "davinci-resolve"
+  ],
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "build": "electron-builder --win",
+    "build:dir": "electron-builder --win --dir"
+  },
+  "dependencies": {
+    "chokidar": "^4.0.3"
+  },
+  "devDependencies": {
+    "electron": "^35.1.5",
+    "electron-builder": "^25.1.8"
+  },
+  "build": {
+    "appId": "com.clipdeck.desktop",
+    "productName": "ClipDeck",
+    "asar": true,
+    "files": [
+      "main.js",
+      "preload.js",
+      "media.js",
+      "renderer/**/*",
+      "assets/**/*",
+      "package.json"
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": ["x64"]
+        }
+      ],
+      "icon": "assets/icon.png",
+      "artifactName": "${productName}-Setup-${version}.${ext}"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "deleteAppDataOnUninstall": false,
+      "shortcutName": "ClipDeck"
+    }
+  }
+}
